@@ -1,19 +1,29 @@
-# Lora Charts 📊
+<h1 align="center">Lora Charts</h1>
+<h3 align="center">Angular chart components drawn with D3</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/D3.js-F9A03C?style=for-the-badge&logo=d3dotjs&logoColor=white" alt="D3.js" />
+  <img src="https://img.shields.io/badge/Storybook-FF4785?style=for-the-badge&logo=storybook&logoColor=white" alt="Storybook" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/License-MIT-1E40AF?style=for-the-badge" alt="License MIT" />
+</p>
 
 A modern, interactive charting library built with Angular and D3.js, featuring beautiful glass-morphism designs and smooth animations.
 
-[![Version](https://img.shields.io/badge/version-0.0.2-blue.svg)](https://github.com/HenriqueCosta05/Lora_DS)
-[![Angular](https://img.shields.io/badge/Angular-21.1.0-red.svg)](https://angular.io/)
-[![D3.js](https://img.shields.io/badge/D3.js-7.9.0-orange.svg)](https://d3js.org/)
-[![License](https://img.shields.io/badge/license-private-lightgrey.svg)](https://github.com/HenriqueCosta05/Lora_DS)
+**Status:** early (`0.0.x` on [npm](https://www.npmjs.com/package/lora-charts)). Charts have a fixed `width` and `height` and do not resize with their container.
+
+## How it works
+
+![Data and config go into a chart component that draws SVG with D3, themed by ThemeService](.github/assets/chart-flow.svg)
 
 ## ✨ Features
 
-- **+10 Chart Types**: Bar, Line, Area, Pie, Scatter, Heatmap, Treemap, Gauge, Wordcloud, and more
+- **10 chart types**: Area, Bar, Gauge, Heatmap, Line, Pie, Scatter, Treemap, Wordcloud and WorldMap (WorldMap downloads map data from a CDN)
 - **Modern Design**: Glass-morphism effects with smooth animations
-- **Interactive**: Tooltips, zoom, hover effects, and customization options
+- **Interactive**: Tooltips and hover effects; zoom in the scatter chart
 - **TypeScript**: Fully typed for better developer experience
-- **Responsive**: Adapts to different screen sizes
 - **Theme Support**: Customizable themes with CSS variables
 - **Storybook**: Interactive documentation and component playground
 
@@ -125,33 +135,7 @@ constructor(private themeService: ThemeService) {
 
 ### Theme Configuration
 
-Create a theme JSON file:
-
-```json
-{
-  "mode": "light",
-  "colors": {
-    "primary": "#0071e3",
-    "secondary": "#8e44ff",
-    "background": "#f5f5f7",
-    "text": "#1d1d1f",
-    "border": "rgba(0, 0, 0, 0.08)"
-  },
-  "fonts": {
-    "family": "Inter, system-ui, sans-serif",
-    "size": {
-      "sm": 13,
-      "md": 15,
-      "lg": 17
-    }
-  },
-  "spacing": {
-    "sm": 8,
-    "md": 16,
-    "lg": 24
-  }
-}
-```
+A theme file needs every section, including `borders` and `animations`. Start from a copy of [public/themes/main.json](public/themes/main.json).
 
 ## ⚙️ Configuration
 
@@ -196,13 +180,18 @@ Each chart accepts a `config` object for customization:
 
 ```bash
 # Clone the repository
-git clone https://github.com/HenriqueCosta05/Lora_DS
+git clone https://github.com/HenriqueCosta05/Lora-Charts
+cd Lora-Charts
 
 # Install dependencies
 npm install
 
 # Run Storybook
 npm run storybook
+
+# Build the library / run tests
+npm run build:lib
+npm test
 ```
 
 ### Project Structure
@@ -258,11 +247,12 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📝 License
 
-This project is open-source. See the repository for licensing information.
+MIT, as declared in the library `package.json`.
 
 ## 🔗 Links
 
-- [GitHub Repository](https://github.com/HenriqueCosta05/Lora_DS)
+- [GitHub Repository](https://github.com/HenriqueCosta05/Lora-Charts)
+- [npm package](https://www.npmjs.com/package/lora-charts)
 - [Storybook Documentation](http://localhost:6006)
 - [D3.js Documentation](https://d3js.org/)
 - [Angular Documentation](https://angular.io/)
